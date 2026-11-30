@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>IDora | Student ID Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- HEADER -->
+
+    <header class="header">
+      <a href="#" class="brand">
+        <span class="brand-icon">i</span>
+        <span>IDora<small>STUDENT ID STUDIO</small></span>
+      </a>
+
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+        <span id="themeIcon">☼</span>
+      </button>
+    </header>
+
+    <!-- INTRO -->
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">YOUR IDENTITY, YOUR DESIGN</p>
+        <h1>Create your student <span>ID card.</span></h1>
+        <p class="intro-text">
+          Design a clean, professional student identity card
+          in just a few simple steps.
+        </p>
+      </div>
+
+      <div class="intro-decoration">
+        ID / 01
+      </div>
+    </section>
+
+    <!-- MAIN WORKSPACE -->
+
+    <main class="workspace">
+
+      <!-- FORM -->
+
+      <section class="form-panel">
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">PERSONAL INFORMATION</p>
+            <h2>Student details</h2>
+          </div>
+          <span class="step-number">01</span>
+        </div>
+
+        <form id="idForm">
+
+          <div class="form-group">
+            <label for="studentName">Full name</label>
+            <input type="text" id="studentName" placeholder="Enter student name" required>
+          </div>
+
+          <div class="form-row">
+
+            <div class="form-group">
+              <label for="rollNo">Roll number</label>
+              <input type="text" id="rollNo" placeholder="e.g. 240123" required>
+            </div>
+
+            <div class="form-group">
+              <label for="year">Academic year</label>
+              <select id="year" required>
+                <option value="">Select year</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="form-group">
+            <label>Section</label>
+
+            <div class="section-options">
+              <label class="radio-option">
+                <input type="radio" name="section" value="A" checked>
+                <span>A</span>
+              </label>
+
+              <label class="radio-option">
+                <input type="radio" name="section" value="B">
+                <span>B</span>
+              </label>
+
+              <label class="radio-option">
+                <input type="radio" name="section" value="C">
+                <span>C</span>
+              </label>
+
+              <label class="radio-option">
+                <input type="radio" name="section" value="D">
+                <span>D</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="college">College / Institution</label>
+            <input type="text" id="college" placeholder="Enter college name" required>
+          </div>
+
+          <div class="form-row">
+
+            <div class="form-group">
+              <label for="course">Course</label>
+              <select id="course" required>
+                <option value="">Select course</option>
+                <option value="B.Tech">B.Tech</option>
+                <option value="BCA">BCA</option>
+                <option value="MCA">MCA</option>
+                <option value="BBA">BBA</option>
+                <option value="MBA">MBA</option>
+                <option value="B.Sc">B.Sc</option>
+                <option value="B.Com">B.Com</option>
+                <option value="BA">BA</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="branch">Branch</label>
+              <select id="branch" required>
+                <option value="">Select branch</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Mechanical Engineering">Mechanical</option>
+                <option value="Civil Engineering">Civil</option>
+                <option value="Electrical Engineering">Electrical</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="form-group">
+            <label for="address">Address</label>
+            <input type="text" id="address" placeholder="Enter your address" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" placeholder="Enter phone number" required>
+          </div>
+
+          <div class="form-group">
+            <label>Student photograph</label>
+
+            <label class="upload-box" for="photo">
+              <span class="upload-icon">+</span>
+              <span id="uploadText">Upload your photograph</span>
+              <small>JPG, PNG or WEBP</small>
+            </label>
+
+            <input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="generate-btn">
+              Generate ID card <span>↗</span>
+            </button>
+
+            <button type="reset" class="clear-btn" id="clearBtn">
+              Clear all
+            </button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- PREVIEW -->
+
+      <section class="preview-panel">
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">LIVE PREVIEW</p>
+            <h2>Your identity card</h2>
+          </div>
+          <span class="preview-status">PREVIEW</span>
+        </div>
+
+        <div class="preview-area">
+
+          <article class="id-card" id="idCard">
+
+            <div class="card-top">
+              <div class="college-symbol">ID</div>
+
+              <div class="college-info">
+                <h3 id="previewCollege">YOUR INSTITUTION</h3>
+                <p>STUDENT IDENTITY CARD</p>
+              </div>
+            </div>
+
+            <div class="card-main">
+
+              <div class="student-photo">
+                <img id="previewPhoto" src="" alt="Student photograph">
+                <span id="photoPlaceholder">PHOTO</span>
+              </div>
+
+              <div class="student-info">
+                <p class="student-tag">STUDENT</p>
+                <h2 id="previewName">Your Name</h2>
+
+                <div class="info-line">
+                  <span>ROLL NUMBER</span>
+                  <strong id="previewRoll">000000</strong>
+                </div>
+
+                <div class="info-line">
+                  <span>COURSE</span>
+                  <strong id="previewCourse">B.Tech</strong>
+                </div>
+
+                <div class="info-line">
+                  <span>BRANCH</span>
+                  <strong id="previewBranch">Computer Science</strong>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="card-bottom">
+              <div>
+                <span>YEAR</span>
+                <strong id="previewYear">1st Year</strong>
+              </div>
+
+              <div>
+                <span>SECTION</span>
+                <strong id="previewSection">A</strong>
+              </div>
+
+              <div>
+                <span>VALID TILL</span>
+                <strong id="previewValidity">2027</strong>
+              </div>
+            </div>
+
+            <div class="card-accent"></div>
+
+          </article>
+
+          <div class="extra-details">
+            <div>
+              <span>ADDRESS</span>
+              <p id="previewAddress">Your address will appear here</p>
+            </div>
+
+            <div>
+              <span>CONTACT</span>
+              <p id="previewPhone">Your phone number</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="preview-actions">
+          <button id="printBtn" class="download-btn">
+            Print ID card <span>↗</span>
+          </button>
+
+          <button id="pdfBtn" class="pdf-btn">
+            Download PDF
+          </button>
+        </div>
+
+        <p class="preview-note">
+          Your card preview updates as you enter your details.
+        </p>
+
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>IDORA STUDIO</span>
+      <span>DESIGNED FOR STUDENTS · © 2026</span>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+            </html>
